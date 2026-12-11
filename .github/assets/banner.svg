@@ -1,22 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" font-family="Space Grotesk, DM Sans, Segoe UI, Helvetica, Arial, sans-serif">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b0f1a"/>
-      <stop offset="1" stop-color="#101a33"/>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d92e38"/>
+      <stop offset="0.55" stop-color="#f0444b"/>
+      <stop offset="1" stop-color="#fa6268"/>
     </linearGradient>
-    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#22d3ee"/>
-      <stop offset="1" stop-color="#6366f1"/>
-    </linearGradient>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="6" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
+    <radialGradient id="glow" cx="0.85" cy="0.1" r="0.7">
+      <stop offset="0" stop-color="#f0444b" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#f0444b" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="900" height="260" rx="18" fill="url(#bg)"/>
-  <rect x="40" y="52" width="5" height="124" rx="2.5" fill="url(#ac)"/>
-  <text x="64" y="76" fill="#64748b" font-size="13" letter-spacing="4">// VIDEO LINK DOWNLOADER</text>
-  <text x="64" y="150" fill="url(#ac)" font-size="68" font-weight="800" filter="url(#glow)">DOWNLY</text>
-  <text x="64" y="188" fill="#94a3b8" font-size="18">Paste a link. Download or stream it.</text>
-  <text x="64" y="228" fill="#475569" font-size="12" letter-spacing="3">PYTHON | FASTAPI | REACT | VITE</text>
+  <rect width="900" height="260" rx="18" fill="#0c0d10"/>
+  <rect width="900" height="260" rx="18" fill="url(#glow)"/>
+  <rect x="0.5" y="0.5" width="899" height="259" rx="18" fill="none" stroke="#25262d"/>
+
+  <rect x="64" y="30" width="236" height="26" rx="13" fill="#f0444b" fill-opacity="0.1" stroke="#f0444b" stroke-opacity="0.35"/>
+  <text x="82" y="47.5" fill="#ff777d" font-size="11" letter-spacing="2" font-weight="600">YOUR ALL-IN-ONE MEDIA TOOL</text>
+
+  <rect x="64" y="76" width="56" height="56" rx="16" fill="#f0444b"/>
+  <g stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="92" y1="92" x2="92" y2="112"/>
+    <polyline points="84,105 92,113 100,105"/>
+    <line x1="82" y1="120" x2="102" y2="120"/>
+  </g>
+  <text x="136" y="120" fill="#f4f4f5" font-size="46" font-weight="700">downly<tspan fill="#f0444b">.</tspan></text>
+
+  <text x="64" y="186" fill="#f4f4f5" font-size="30" font-weight="700">Your videos.</text>
+  <text x="64" y="224" fill="url(#red)" font-size="30" font-weight="700">Without limits.</text>
+
+  <rect x="520" y="88" width="316" height="60" rx="16" fill="#14151a" stroke="#25262d"/>
+  <text x="544" y="124" fill="#92939d" font-size="14">Paste a video link...</text>
+  <rect x="736" y="98" width="90" height="40" rx="11" fill="url(#red)"/>
+  <text x="781" y="123" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">Download</text>
+  <text x="520" y="190" fill="#777984" font-size="12" letter-spacing="2">PYTHON  |  FASTAPI  |  REACT  |  VITE</text>
 </svg>

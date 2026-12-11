@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+terabox_cookie.txt
+*.pem
+*.key
+
+# Backups
+*.backup
+*.backup*
+*.bak
+*.before_*
+*.pre_*
+*.progress-backup
+
+# Temporary and generated files
+tmp/
+temp/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+test-video.mp4
+terabox_test.mp4
+
+# Frontend
+node_modules/
+dist/
+.vite/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+_archive/

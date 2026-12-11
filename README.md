@@ -1,27 +1,104 @@
-# Downly
+<p align="center">
+  <img src=".github/assets/banner.svg" alt="Downly" width="100%">
+</p>
 
-Paste a video link, then download or stream it.
+<p align="center">
+  <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/backend-FastAPI-009688?logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/frontend-React%20%2B%20Vite-61DAFB?logo=react&logoColor=black" alt="React">
+  <img src="https://img.shields.io/badge/platform-Android%20%7C%20PC-lightgrey" alt="Platform">
+</p>
 
-## Structure
+**Downly** is a simple web app: paste a video link, then download or stream the video right in your browser.
 
-    backend/app/     FastAPI backend
-    frontend/        Vite + React app
-    requirements.txt Python packages
-    .env.example     Backend settings
-    _archive/        Old backups (not in git)
+## Features
 
-## Run locally
+- Paste a link and get the video details
+- Download or stream in the browser
+- Runs on an Android phone (Termux) or a PC
+- Clean React interface with a FastAPI backend
 
-Backend (from the project root):
+## Installation Guide
 
-    source .venv/bin/activate
-    pip install -r requirements.txt
-    uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --reload
+### Phone Setup (Android - Termux)
 
-Frontend:
+1. Install the tools and clone the project:
 
-    cd frontend
-    npm install
-    npm run dev -- --host 0.0.0.0
+~~~bash
+pkg update && pkg upgrade -y
+pkg install python git nodejs ffmpeg -y
+git clone https://github.com/cyberboz69/downly.git
+cd downly
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+~~~
 
-ffmpeg must be installed for streaming.
+2. Start the backend:
+
+~~~bash
+uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
+~~~
+
+3. In a second Termux session, start the frontend:
+
+~~~bash
+cd downly/frontend
+npm install
+npm run dev -- --host 0.0.0.0
+~~~
+
+### PC Setup (Windows / Linux / macOS)
+
+1. Install Python 3.10+, Node.js, Git and ffmpeg, then clone:
+
+~~~bash
+git clone https://github.com/cyberboz69/downly.git
+cd downly
+python -m venv .venv
+~~~
+
+2. Activate the environment and install packages:
+
+- Windows (PowerShell): `.\.venv\Scripts\Activate.ps1`
+- Linux / macOS: `source .venv/bin/activate`
+
+~~~bash
+pip install -r requirements.txt
+uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
+~~~
+
+3. In another terminal:
+
+~~~bash
+cd frontend
+npm install
+npm run dev
+~~~
+
+## Configuration
+
+| Variable | Where | Purpose |
+|----------|-------|---------|
+| `ALLOWED_ORIGINS` | backend | Comma-separated frontend URLs allowed by CORS |
+| `VITE_API_URL` | frontend | URL of the backend API |
+
+See `.env.example` and `frontend/.env.example`.
+
+## System Architecture
+
+| Layer | Path | Responsibility |
+|-------|------|----------------|
+| API | `backend/app/main.py` | FastAPI routes for extracting, streaming and downloading |
+| Extras | `backend/app/terabox.py` | Extra link handling |
+| Frontend | `frontend/` | React + Vite user interface |
+| Deploy | `frontend/wrangler.jsonc` | Cloudflare static hosting config |
+| Packages | `requirements.txt` | Python dependencies |
+
+## Deploy
+
+The frontend is hosted on Cloudflare (root `frontend`, build `npm run build`, deploy `npx wrangler deploy`). The backend runs on your own phone or PC.
+
+## Disclaimer
+
+Downly is meant for personal use. Only download content you own or have permission to download, and follow each platform's terms of service.

@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/python-3.10%2B-f0444b?labelColor=14151a&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/backend-FastAPI-f0444b?labelColor=14151a&logo=fastapi&logoColor=white" alt="FastAPI">
-  <img src="https://img.shields.io/badge/frontend-React%20%2B%20Vite-f0444b?labelColor=14151a&logo=react&logoColor=white" alt="React">
-  <img src="https://img.shields.io/badge/platform-Android%20%7C%20PC-f0444b?labelColor=14151a" alt="Platform">
+  <img src="https://img.shields.io/badge/python-3.10%2B-f0444b?labelColor=0a0a0b&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/backend-FastAPI-f0444b?labelColor=0a0a0b&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/frontend-React%20%2B%20Vite-f0444b?labelColor=0a0a0b&logo=react&logoColor=white" alt="React">
+  <img src="https://img.shields.io/badge/platform-Android%20%7C%20PC-f0444b?labelColor=0a0a0b" alt="Platform">
 </p>
 
 **Downly** is a simple web app: paste a video link, then download or stream the video right in your browser.
@@ -17,6 +17,8 @@
 - Download or stream in the browser
 - Runs on an Android phone (Termux) or a PC
 - Clean React interface with a FastAPI backend
+
+<p align="center"><img src=".github/assets/divider.svg" alt="" width="100%"></p>
 
 ## Installation Guide
 
@@ -89,6 +91,8 @@ npm install
 npm run dev
 ~~~
 
+<p align="center"><img src=".github/assets/divider.svg" alt="" width="100%"></p>
+
 ## Configuration
 
 | Variable | Where | Purpose |
@@ -109,6 +113,8 @@ Frontend (`frontend/.env.example`):
 # Where the backend is running
 VITE_API_URL=http://127.0.0.1:8000
 ~~~
+
+<p align="center"><img src=".github/assets/divider.svg" alt="" width="100%"></p>
 
 ## API
 
@@ -152,6 +158,8 @@ Example responses:
 }
 ~~~
 
+<p align="center"><img src=".github/assets/divider.svg" alt="" width="100%"></p>
+
 ## System Architecture
 
 | Layer | Path | Responsibility |
@@ -161,6 +169,8 @@ Example responses:
 | Frontend | `frontend/` | React + Vite user interface |
 | Deploy | `frontend/wrangler.jsonc` | Cloudflare static hosting config |
 | Packages | `requirements.txt` | Python dependencies |
+
+<p align="center"><img src=".github/assets/divider.svg" alt="" width="100%"></p>
 
 ## Project Structure
 
@@ -183,6 +193,8 @@ downly/
 └── README.md
 ~~~
 
+<p align="center"><img src=".github/assets/divider.svg" alt="" width="100%"></p>
+
 ## Deploy
 
 The frontend is hosted on Cloudflare (root `frontend`, build `npm run build`, deploy `npx wrangler deploy`). The backend runs on your own phone or PC.
@@ -198,6 +210,8 @@ The frontend is hosted on Cloudflare (root `frontend`, build `npm run build`, de
   }
 }
 ~~~
+
+<p align="center"><img src=".github/assets/divider.svg" alt="" width="100%"></p>
 
 ## Disclaimer
 
